@@ -87,7 +87,7 @@ will print
 
 Detail is obtained in the obvious way; for example:
 
-```julia
+```julia-repl
 julia> sch.names
 (:a, :b, :c, :d, :e)
 ```

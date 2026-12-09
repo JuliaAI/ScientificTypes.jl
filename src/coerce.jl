@@ -5,7 +5,7 @@ const ColKey = Union{Symbol, AbstractString}
 
 Return new version of the array `A` whose scientific element type is `S`.
 
-```
+```julia-repl
 julia> v = coerce([3, 7, 5], Continuous)
 3-element Vector{Float64}:
  3.0
@@ -45,7 +45,7 @@ element type to exclude `Missing`, set `tight=true`.
 
 Specifying  `column_name=>Scitype` pairs:
 
-```
+```julia
 using CategoricalArrays, DataFrames, Tables
 X = DataFrame(name=["Siri", "Robo", "Alexa", "Cortana"],
               height=[152, missing, 148, 163],
@@ -56,7 +56,7 @@ schema(Xc).scitypes # (Multiclass, Continuous, OrderedFactor)
 
 Specifying `OldScitype=>NewScitype` pairs:
 
-```
+```julia
 X  = (x = [1, 2, 3],
       y = rand(3),
       z = [10, 20, 30])
@@ -173,7 +173,7 @@ end
 # In place coercion
 
 """
-coerce!(X, ...)
+    coerce!(X, ...)
 
 Same as [`ScientificTypes.coerce`](@ref) except it does the
 modification in place provided `X` supports in-place modification (eg,
@@ -234,7 +234,7 @@ As an example say `DataFrames` is not loaded in the current environment, a
 function from some package could still return a DataFrame in which case it
 can be checked with
 
-```
+```julia
 is_type(X, :DataFrames, :DataFrame)
 ```
 """
