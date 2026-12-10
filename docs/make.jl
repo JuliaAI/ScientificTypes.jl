@@ -15,7 +15,7 @@ makedocs(
     ],
     sitename = "ScientificTypes.jl",
     authors = "Anthony Blaom, Thibaut Lienart, and contributors.",
-    warnonly = [:cross_references, :missing_docs],
+    warnonly = [:missing_docs],
     repo = REPO
 )
 
