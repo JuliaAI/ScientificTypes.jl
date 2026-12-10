@@ -105,7 +105,7 @@ returns `nothing` if the column types and/or scitypes can't be inspected.
 
 ## Example
 
-```
+```julia
 X = (ncalls=[1, 2, 4], mean_delay=[2.0, 5.7, 6.0])
 schema(X)
 ```

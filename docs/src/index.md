@@ -379,15 +379,14 @@ then the scitype of `A` is `AbstractArray{Union{Missing, U}}`, where
 `U` is the union over all non-missing elements, **even if `A` has no
 missing elements.**
 
-```julia
-julia> v = [1.3, 4.5, missing]
-julia> scitype(v)
-AbstractArray{Union{Missing, Continuous},1}
-```
+```julia-repl
+julia> v = [1.3, 4.5, missing];
 
-```julia
+julia> scitype(v)
+AbstractVector{Union{Missing, Continuous}}
+
 julia> scitype(v[1:2])
-AbstractArray{Union{Missing, Continuous},1}
+AbstractVector{Union{Missing, Continuous}}
 ```
 
 ## Automatic type conversion
@@ -435,7 +434,7 @@ Rule symbol               | scitype suggestion
 
 Autotype can be used in conjunction with `coerce`:
 
-```
+```julia
 X_coerced = coerce(X, autotype(X))
 ```
 

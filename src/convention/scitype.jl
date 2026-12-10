@@ -21,7 +21,7 @@ To display the active scientific type hierarchy (excluding `Missing` and `Nothin
 `scitype()`.
 
 ### Examples
-```
+```julia-repl
 julia> scitype(3.14)
 Continuous
 
@@ -34,7 +34,7 @@ Tuple{Count, Textual}
 julia> using CategoricalArrays
 
 julia> table = (gender = categorical(['M', 'M', 'F', 'M', 'F']),
-     ndevices = [1, 3, 2, 3, 2])
+                ndevices = [1, 3, 2, 3, 2])
 
 julia> scitype(table)
 Table{Union{AbstractVector{Count}, AbstractVector{Multiclass{2}}}}
