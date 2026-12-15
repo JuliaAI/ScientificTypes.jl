@@ -148,7 +148,8 @@ abstract dictionaries with `AbstractString` keys are not considered tables by
 ScientificTypes.jl. Prior to Tables.jl 1.8, one had `Tables.istable(X) == false` for these
 objects but in releases 1.8 and 1.10, this behaviour changed. These changes were breaking
 for ScientificTypes.jl, which has accordingly enforced the old behaviour, as far as
-`scitype` is concerned.
+`scitype` is concerned. Ordinary tuples follow the elementwise convention described below,
+including tuples of rows that Tables.jl accepts as a table.
 
 † *Experimental* and subject to change in new minor or patch release
 
@@ -361,7 +362,8 @@ Note that `Table(Continuous,Finite)` is a *type* union and not a
 
 ### Tuples and arrays
 
-The behavior of `scitype` on tuples is as you would expect:
+The scitype of a tuple is determined element by element. Wrapping a table in a 1-tuple
+therefore preserves its table scitype as the element of the tuple.
 
 ```@example 5
 using ScientificTypes #hide
