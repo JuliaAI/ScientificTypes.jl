@@ -58,6 +58,9 @@ end
     st = Table{Union{AbstractVector{Count}, AbstractVector{Textual}}}
     @test scitype(table) === st
     @test scitype((table,)) === Tuple{st}
+    @test scitype([table]) === Table{Union{
+        AbstractVector{AbstractVector{Count}}, AbstractVector{AbstractVector{Textual}}
+    }}
     @test scitype((table, table)) === Tuple{st, st}
     @test scitype(((table,),)) === Tuple{Tuple{st}}
 

@@ -135,21 +135,24 @@ Type `T`        | `scitype(x)` for `x::T`           | package/module required
 `AbstractArray{<:Gray,2}` | `GrayImage{W,H}` where `(W, H) = size(x)`                                   | ColorTypes.jl
 `AbstractArrray{<:AbstractRGB,2}` | `ColorImage{W,H}` where `(W, H) = size(x)`                                  | ColorTypes.jl
 `PersistenceDiagram` | `PersistenceDiagram` | PersistenceDiagramsBase
-(*) any table type `T` | `Table{K}` where `K=Union{column_scitypes...}`                      | Tables.jl
+(*) supported table type `T` | `Table{K}` where `K=Union{column_scitypes...}` | Tables.jl
 † `CorpusLoaders.TaggedWord` | `Annotated{Textual}` | CorpusLoaders.jl
 † `CorpusLoaders.Document{AbstractVector{Q}}` | `Annotated{AbstractVector{Scitype(Q)}}` | CorpusLoaders.jl
 † `AbstractDict{<:AbstractString,<:Integer}` | `Multiset{Textual}` | 
 † `AbstractDict{<:TaggedWord,<:Integer}` | `Multiset{Annotated{Textual}}` | CorpusLoaders.jl
 
-(*) More precisely, any object `X` for which `Tables.istable(X) == true` will have
-`sctiype(X) = Table{K}`, where `K` is the union of the column scitypes, with the following
-exceptions: abstract dictionaries with `AbstractString` keys, and abstract vectors of
-abstract dictionaries with `AbstractString` keys are not considered tables by
-ScientificTypes.jl. Prior to Tables.jl 1.8, one had `Tables.istable(X) == false` for these
+(*) A supported table `X` satisfies `Tables.istable(X)` and implements `DataAPI.nrow(X)`
+to return the number of rows. The table convention excludes `Tuple` values. Common column
+and row representations are named tuples of column vectors and vectors of named tuples,
+respectively. For a supported table, `scitype(X)` is `Table{K}`, where `K` is the union of
+the column scitypes.
+
+ScientificTypes.jl also excludes abstract dictionaries with `AbstractString` keys and
+abstract vectors of such dictionaries from the table convention.
+Prior to Tables.jl 1.8, one had `Tables.istable(X) == false` for these
 objects but in releases 1.8 and 1.10, this behaviour changed. These changes were breaking
 for ScientificTypes.jl, which has accordingly enforced the old behaviour, as far as
-`scitype` is concerned. Ordinary tuples follow the elementwise convention described below,
-including tuples of rows that Tables.jl accepts as a table.
+`scitype` is concerned.
 
 † *Experimental* and subject to change in new minor or patch release
 
@@ -368,6 +371,13 @@ therefore preserves its table scitype as the element of the tuple.
 ```@example 5
 using ScientificTypes #hide
 scitype((1, 4.5))
+```
+
+For a tuple of named rows, `rows`, use `collect(rows)` to represent the data as one table.
+
+```@example 5
+rows = ((x=1, y=2), (x=5, y=3))
+scitype(rows), scitype(collect(rows))
 ```
 
 For performance reasons, the behavior of `scitype` on arrays has some
