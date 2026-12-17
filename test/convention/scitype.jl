@@ -53,6 +53,23 @@ A = Any[2 4.5;
     @test scitype_union([1, 2.0, "3"]) == Union{Continuous, Count, Textual}
 end
 
+@testset "Tuple scitypes for tabular arguments" begin
+    table = (x=[1, 2], y=["a", "b"])
+    st = Table{Union{AbstractVector{Count}, AbstractVector{Textual}}}
+    @test scitype(table) === st
+    @test scitype((table,)) === Tuple{st}
+    @test scitype([table]) === Table{Union{
+        AbstractVector{AbstractVector{Count}}, AbstractVector{AbstractVector{Textual}}
+    }}
+    @test scitype((table, table)) === Tuple{st, st}
+    @test scitype(((table,),)) === Tuple{Tuple{st}}
+
+    rows = ((x=1, y="a"), (x=2, y="b"))
+    @test scitype(rows) === Tuple{scitype(rows[1]), scitype(rows[2])}
+    @test scitype(collect(rows)) === st
+    @test schema(rows).names === (:x, :y)
+end
+
 @testset "scitype of Arrays" begin
     # COUNT
     @test scitype(A)               == Arr{Union{Count,Continuous}, 2}

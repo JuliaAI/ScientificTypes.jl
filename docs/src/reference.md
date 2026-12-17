@@ -6,16 +6,16 @@
 ## Types
 
 - [`Finite`](@ref)
--  [`Multiclass`](@ref)
--  [`OrderedFactor`](@ref)
+  - [`Multiclass`](@ref)
+  - [`OrderedFactor`](@ref)
 - [`Infinite`](@ref)
--  [`Continuous`](@ref)
--  [`Count`](@ref)
+  - [`Continuous`](@ref)
+  - [`Count`](@ref)
 - [`Image`](@ref)
--  [`ColorImage`](@ref)
--  [`GrayImage`](@ref)
+  - [`ColorImage`](@ref)
+  - [`GrayImage`](@ref)
 - [`Sampleable`](@ref)
--  [`Density`](@ref)
+  - [`Density`](@ref)
 - [`Table`](@ref)
 - [`Textual`](@ref)
 
