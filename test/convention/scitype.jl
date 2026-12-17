@@ -212,7 +212,7 @@ end
     @test scitype(nt) <: Table(Continuous)
 
     #issue 146
-    X = Tables.table(coerce(rand("abc", 5, 3), Multiclass))
+    X = Tables.table(coerce(reshape(collect("abcabcabcabcabc"), 5, 3), Multiclass))
     @test scitype(X) === Table{AbstractVector{Multiclass{3}}}
 
     # dictionaries are not tables:
