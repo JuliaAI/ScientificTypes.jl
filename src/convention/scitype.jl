@@ -82,6 +82,9 @@ function ST.scitype(@nospecialize(X), C::DefaultConvention)
     return _scitype(X, C, vtrait(X))
 end
 
+# A tuple of named tuples can also satisfy the Tables.jl row-table interface.
+ST.scitype(@nospecialize(X::Tuple), C::DefaultConvention) = ST.fallback_scitype(X, C)
+
 function _scitype(X, C, ::Val{:other})
     return ST.fallback_scitype(X, C)
 end
